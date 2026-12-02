@@ -356,7 +356,7 @@ function vD2(){
   }
   return head("Pratik · Deney 2","SCARF analizi","Cuma 17:40 · Beş karakter, bir birleşme.")+
   `<div class="tabs">${tabs.map((n,i)=>`<button class="${t===i?"on":""}" data-act="tab" data-t="${i}">${i+1} · ${n}</button>`).join("")}</div>${b}
-  <div class="nav"><button class="btn" data-act="goto" data-i="1">← Geri</button><button class="btn pri" data-act="goto" data-i="3">Devam →</button></div>`;
+  <div class="nav">${t>0?`<button class="btn" data-act="tab" data-t="${t-1}">← Geri</button>`:`<button class="btn" data-act="goto" data-i="1">← Geri</button>`}${t<4?`<button class="btn pri" data-act="tab" data-t="${t+1}">Devam →</button>`:`<button class="btn pri" data-act="goto" data-i="3">Deney 3'e geç →</button>`}</div>`;
 }
 function vD2round(){
   const R=r2(),x=R[S.v.r],ro=role2(x),p="s2r"+S.v.r,sc=C.scarf;
@@ -392,7 +392,7 @@ function vD3(){
     }
     return head("Pratik · Deney 3","Ekibim","Gerçek ekibinden bir konuşmayı prova et.")+
     `<div class="tabs">${["Hazırlık","Prova"].map((n,i)=>`<button class="${t===i?"on":""}" data-act="tab" data-t="${i}">${i+1} · ${n}</button>`).join("")}</div>${b}
-    <div class="nav"><button class="btn" data-act="goto" data-i="2">← Geri</button><button class="btn pri" data-act="goto" data-i="4">Devam →</button></div>`;
+    <div class="nav">${t>0?`<button class="btn" data-act="tab" data-t="${t-1}">← Geri</button>`:`<button class="btn" data-act="goto" data-i="2">← Geri</button>`}${t<1?`<button class="btn pri" data-act="tab" data-t="${t+1}">Devam →</button>`:`<button class="btn pri" data-act="goto" data-i="4">Taahhüde geç →</button>`}</div>`;
   }
   const R=r3(),x=R[S.v.r],ro=role3(x),p="s3r"+S.v.r;
   const nm={speaker:"Konuşmayı yapan",memco:"Koç ve ekip üyesi",member:"Ekip üyesi",coach:"Koç ve gözlemci",observer:"Gözlemci"}[ro];
@@ -470,7 +470,7 @@ document.addEventListener("click",e=>{
   else if(a==="back"){setView({name:"list",tab:S.step===2?4:S.step===3?1:0})}
   else if(a==="to"){setView({name:b.dataset.v,r:S.v.r,tab:S.v.tab})}
   else if(a==="finish"){setD("s"+S.step+"r"+S.v.r+".done",true);setView({name:"list",tab:S.step===2?4:S.step===3?1:0})}
-  else if(a==="tab"){S.v.tab=+b.dataset.t;save();render()}
+  else if(a==="tab"){S.v.tab=+b.dataset.t;save();render();window.scrollTo(0,0)}
   else if(a==="start"){startTimer(PENDING)}
   else if(a==="prepstart"){startPrep(+b.dataset.sec,b.dataset.key)}
   else if(a==="role"){setD(b.dataset.p+".role",b.dataset.v);render()}
